@@ -42,14 +42,42 @@ Python 3.10 or newer is required; no additional packages are needed.
 
 ```powershell
 python -B tools\validation\validate.py
+python -B tools\validation\check_scope.py --validate-policy
 python -B -m unittest discover -s tools\validation -p "test_*.py"
+git diff --check
 ```
+
+Optionally enable the supplied local pre-commit hook (requires Python on PATH):
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+On Linux or macOS, also run `chmod +x .githooks/pre-commit`.
+
+The hook checks working-tree package content and runs the validator tests; it
+does not validate only staged content. Stage the tested files before committing.
+Hooks are optional and bypassable; required GitHub checks enforce merge policy.
+The hook does not scan for secrets. Only commit sanitized examples; use
+`.env.example` with empty placeholders, never real credentials.
+
+Keep each contribution's source, dependency manifests, lockfiles where supported,
+and focused tests together in its own folder. Add appropriate formatting, linting,
+and offline test jobs for any new language or runtime; the repository validator
+is not a substitute for testing contributed code.
+
+Contributors use forks and pull requests. A maintainer must assign your GitHub
+login to the permitted folders before the folder-scope check can pass. See
+[repository safeguards](docs/repository-safeguards.md).
 
 ## Maintainer configuration
 
 Assign real reviewers in `.github\CODEOWNERS` and configure branch protection to
 require their approval and the validation check. Confirm CLA enforcement and
 enable secret scanning. CODEOWNERS comments alone enforce nothing.
+
+Follow the [administrator setup checklist](docs/repository-safeguards.md) to
+activate required checks, folder assignments, and repository protections.
 
 Follow [SECURITY.md](SECURITY.md) for private vulnerability reporting and
 [SUPPORT.md](SUPPORT.md) for support guidance.
