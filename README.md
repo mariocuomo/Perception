@@ -19,6 +19,7 @@ implementation.
 | Directory | Purpose |
 | --- | --- |
 | [API](API/README.md) | API collections and hands-on guides for humans and agents |
+| [MCP](MCP/Readme.md) | Setup guidance, examples, and tests for connecting AI clients to Perception through Model Context Protocol |
 | [workflows](workflows/README.md) | End-to-end processes using Perception, including Logic Apps |
 | [connectors](connectors/README.md) | Reusable adapters and plugins connecting Perception to other systems |
 | [scripts](scripts/README.md) | Standalone API-driven utilities |
@@ -34,6 +35,10 @@ Start with the [Microsoft Graph Insomnia collection](API/Insomnia-collection/REA
 publication.
 
 ## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and submission guidance.
+The [repository safeguards](docs/repository-safeguards.md) describe folder-access
+checks and the GitHub administrator settings needed to enforce merge protections.
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
 Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us

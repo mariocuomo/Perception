@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+python -B tools/validation/validate.py
+python -B tools/validation/check_scope.py --validate-policy
+python -B -m unittest discover -s tools/validation -p 'test_*.py'

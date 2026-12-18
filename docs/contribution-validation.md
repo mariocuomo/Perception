@@ -37,6 +37,10 @@ and request bodies. These checks make no network requests.
 These are structural checks, not secret scanning, complete schema validation,
 runtime input validation, deployment testing, or API compatibility verification.
 
+Separate workflows check contributor folder scope and dependency changes. See
+[repository safeguards](repository-safeguards.md) for trusted-policy behavior,
+the initially empty access list, required GitHub settings, and verification.
+
 ## Approval and live validation
 
 Maintainers review documentation, source, permission use, dependency licensing,

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     name: Static contribution validation
@@ -23,3 +27,5 @@ jobs:
         run: python3 -B -m unittest discover -s tools/validation -p "test_*.py"
       - name: Validate contribution packages
         run: python3 -B tools/validation/validate.py
+      - name: Validate proposed contributor access policy
+        run: python3 -B tools/validation/check_scope.py --validate-policy
