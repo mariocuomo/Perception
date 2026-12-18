@@ -76,8 +76,6 @@ To also attempt collection of alert IDs associated with each rule:
 .\Get-TriageAgentAssessment.ps1 -TenantId '<tenant-guid>' -Days 30 -IncludeTuningRules -IncludeTuningRuleAlerts
 ```
 
-![PowerShell alert collection](./screenshots/powershell-script.png)
-
 Association collection is optional, can be slow, and uses an experimental 180-day portal query; its retention and completeness are not verified. The association query filters by `timeGenerated`, while Graph collection filters by `createdDateTime`. The collections are not an atomic snapshot. If requested tuning collection fails, the script reports an error rather than producing a partial assessment.
 
 ## Open the dashboard
@@ -88,7 +86,7 @@ Association collection is optional, can be slow, and uses an experimental 180-da
 
 ![Dashboard file upload](./screenshots/upload-files.png)
 
-The dashboard processes files locally in the browser; it does not upload them to a service. Graph collection requires network access and optional tuning collection also connects to the Defender portal. The sidebar's **Info** disclosure contains the author profile and an external LinkedIn link, which opens only when selected.
+The dashboard processes files locally in the browser; it does not upload them to a service. Graph collection requires network access and optional tuning collection also connects to the Defender portal.
 
 ## Output and data safety
 
@@ -99,8 +97,6 @@ The collector generates:
 | `triage-assessment-<timestamp>.csv` | Collected alert rows |
 | `triage-assessment-<timestamp>.metadata.json` | Collection interval, tenant and collection metadata |
 | `triage-assessment-<timestamp>.tuning.json` | Optional tuning snapshot and, if requested, observed alert associations |
-
-![Assessment output files](./screenshots/outputs.png)
 
 These files and dashboard exports can contain sensitive tenant information, including alert details and comments. Store them securely. Generated files are not excluded from Git; avoid writing real tenant data into a repository worktree, and review `git status` and staged changes before publishing. Never commit real tenant data.
 

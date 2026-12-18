@@ -1522,27 +1522,11 @@ h2 {
 .table th { position: sticky; top: 0; z-index: 1; background: #f8faff; }
 .bar-label { white-space: normal; overflow-wrap: anywhere; }
 .sidebar { position: sticky; top: 0; height: 100vh; align-self: start; overflow-y: auto; }
-.author-details { margin-top: auto; padding-top: 16px; border-top: 1px solid #ffffff1a; }
-.author-details summary { cursor: pointer; color: #c5cfdf; font-size: 13px; font-weight: 600; padding: 6px 0; }
-.author-details summary:hover { color: #fff; }
-.author-details summary:focus-visible { outline: 2px solid #8dc8ff; outline-offset: 4px; border-radius: 2px; }
-.author-profile { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; text-align: center; }
-.author-avatar { display: block; flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 2px solid #ffffff40; }
-.author-profile strong { display: block; color: #f3f6fc; font-size: 13px; font-weight: 600; }
-.author-profile p { margin: 4px 0 0; color: #aebdd4; font-size: 12px; line-height: 1.5; }
-.author-profile p span { display: block; }
-.author-link { display: inline-block; margin-top: 8px; color: #8dc8ff; font-size: 12px; text-underline-offset: 3px; }
-.author-link:hover { color: #fff; }
-.author-link:focus-visible { outline: 2px solid #8dc8ff; outline-offset: 4px; border-radius: 2px; }
 @media(max-width:720px) {
   .sidebar { position: static; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; overflow: visible; }
   .nav-toggle { display: inline-flex; min-height: 34px; background: #ffffff10; border-color: #ffffff30; color: #fff; }
   #workspaceNav { display: none; grid-column: 1 / -1; }
   .sidebar.nav-open #workspaceNav { display: block; }
-  .author-details { display: none; grid-column: 1 / -1; margin-top: 0; }
-  .sidebar.nav-open .author-details { display: block; }
-  .author-profile { flex-direction: row; text-align: left; }
-  .author-avatar { width: 64px; height: 64px; }
   .topline { align-items: flex-start; flex-wrap: wrap; }
   .topline > div { display: flex; flex-wrap: wrap; gap: 6px; }
   .flow-scroll { display: none; }
